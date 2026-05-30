@@ -1,0 +1,306 @@
+/* =========================
+   PROFESSIONAL EVENT PAGE FX
+   ========================= */
+
+/* Smooth Scroll */
+
+html{
+  scroll-behavior:smooth;
+}
+
+/* Animated Background */
+
+body{
+  background:
+  radial-gradient(circle at top left, rgba(255,0,0,0.15), transparent 30%),
+  radial-gradient(circle at bottom right, rgba(255,0,0,0.1), transparent 30%),
+  #050505;
+}
+
+
+/* Hero Animation */
+
+.hero-content h1{
+  animation: glow 2s infinite;
+}
+
+/* Card Hover Effect */
+
+.event-card{
+  position:relative;
+  overflow:hidden;
+}
+
+.event-card::before{
+
+  content:'';
+
+  position:absolute;
+
+  top:-100%;
+  left:-100%;
+
+  width:250%;
+  height:250%;
+
+  background:
+  linear-gradient(
+    45deg,
+    transparent,
+    rgba(255,0,0,0.1),
+    transparent
+  );
+
+  transform:rotate(25deg);
+
+  transition:1s;
+
+}
+
+.event-card:hover::before{
+
+  top:100%;
+  left:100%;
+
+}
+
+/* Premium Hover */
+
+.event-card:hover{
+
+  transform:
+  translateY(-12px)
+  scale(1.02);
+
+  border-color:red;
+
+}
+
+/* Button Effects */
+
+.btn{
+
+  position:relative;
+  overflow:hidden;
+
+}
+
+.btn{
+  padding:14px 28px;
+  background:#c40000;
+  border-radius:8px;
+  font-weight:600;
+}
+
+.btn::before{
+
+  content:'';
+
+  position:absolute;
+
+  top:0;
+  left:-100%;
+
+  width:100%;
+  height:100%;
+
+  background:
+  linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.3),
+    transparent
+  );
+
+  transition:0.5s;
+
+}
+
+.btn:hover::before{
+
+  left:100%;
+
+}
+
+.btn:hover{
+
+  background:#ff1a1a;
+
+  transform:
+  scale(1.08)
+  translateY(-3px);
+
+}
+
+/* Animated Border */
+
+.event-card{
+
+  border:1px solid rgba(255,0,0,0.3);
+
+  animation:borderPulse 3s infinite;
+
+}
+
+@keyframes borderPulse{
+
+  0%{
+    border-color:rgba(255,0,0,0.2);
+  }
+
+  50%{
+    border-color:red;
+  }
+
+  100%{
+    border-color:rgba(255,0,0,0.2);
+  }
+
+}
+
+/* BGMI Special Card */
+
+.bgmi-card{
+
+  background:
+  linear-gradient(
+    145deg,
+    rgba(255,0,0,0.08),
+    rgba(0,0,0,0.9)
+  );
+
+}
+
+/* FREE FIRE Special Card */
+
+.ff-card{
+
+  background:
+  linear-gradient(
+    145deg,
+    rgba(255,100,0,0.08),
+    rgba(0,0,0,0.9)
+  );
+
+}
+
+/* Tournament Badge */
+
+.tag{
+
+  animation:glow 2s infinite;
+
+  letter-spacing:2px;
+
+}
+
+/* Floating Animation */
+
+@keyframes floating{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-8px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+.event-card:hover .tag{
+
+  animation:floating 1.5s infinite;
+
+}
+
+/* Responsive Improvements */
+
+@media(max-width:768px){
+
+  .event-container{
+
+    grid-template-columns:1fr;
+
+  }
+
+  .event-card{
+
+    padding:25px;
+
+  }
+
+}
+
+/* Glassmorphism */
+
+.event-card{
+
+  backdrop-filter:blur(10px);
+
+  background-color:rgba(20,20,20,0.8);
+
+}
+
+
+
+/* Professional Title Effect */
+
+h1{
+
+  position:relative;
+
+  display:inline-block;
+
+}
+
+h1::after{
+
+  content:'';
+
+  position:absolute;
+
+  bottom:-10px;
+  left:0;
+
+  width:100%;
+  height:3px;
+
+  background:red;
+
+  box-shadow:0 0 15px red;
+
+}
+
+/* Fade Animation */
+
+.event-card{
+
+  opacity:0;
+
+  transform:translateY(40px);
+
+  animation:fadeUp 1s forwards;
+
+}
+
+.event-card:nth-child(2){
+
+  animation-delay:0.3s;
+
+}
+
+@keyframes fadeUp{
+
+  to{
+
+    opacity:1;
+    transform:translateY(0);
+
+  }
+
+}

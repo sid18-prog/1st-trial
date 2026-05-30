@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Paradox Elite Registration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#050505;color:white;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:30px;}
+.container{width:100%;max-width:1000px;background:#111;border:1px solid #ff2020;border-radius:20px;padding:40px;box-shadow:0 0 30px rgba(255,0,0,0.3);}
+.logo{text-align:center;margin-bottom:30px;}
+.logo h1{font-family:'Orbitron',sans-serif;font-size:42px;color:#ff2020;letter-spacing:3px;}
+.logo p{color:#ccc;margin-top:10px;}
+.section-title{font-family:'Orbitron',sans-serif;font-size:20px;margin-bottom:20px;color:#ff4040;border-left:5px solid red;padding-left:10px;}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:30px;}
+.input-box{display:flex;flex-direction:column;}
+.input-box label{margin-bottom:8px;font-size:14px;}
+.input-box input,.input-box select{background:#1a1a1a;border:1px solid #333;padding:14px;color:white;border-radius:10px;outline:none;}
+.input-box input:focus,.input-box select:focus{border-color:red;}
+.full{grid-column:1/-1;}
+.player-card{background:#181818;padding:20px;border-radius:15px;margin-bottom:20px;border:1px solid #222;}
+.player-card h3{margin-bottom:15px;color:#ff4040;}
+.checkbox{margin-top:20px;display:flex;align-items:center;gap:10px;}
+button{width:100%;padding:16px;margin-top:25px;background:linear-gradient(90deg,#ff0000,#990000);border:none;color:white;font-size:18px;font-weight:bold;border-radius:12px;cursor:pointer;transition:.3s;}
+button:hover{transform:translateY(-3px);box-shadow:0 0 20px rgba(255,0,0,.6);}
+
+/* New styles - profile id, upload, mode buttons */
+.meta-row{display:flex;gap:12px;align-items:center;margin:8px 0;}
+.small-btn{background:transparent;border:1px solid rgba(255,0,34,0.18);color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600;}
+.small-btn.primary{background:linear-gradient(90deg,rgba(255,0,34,0.14),rgba(255,80,80,0.06));border:1px solid rgba(255,0,34,0.28);box-shadow:0 6px 18px rgba(255,0,34,0.06);}
+.mode-group{display:flex;gap:8px;margin-bottom:18px;}
+.mode-btn{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,0,34,0.12);background:#121212;color:#fff;cursor:pointer;font-weight:700;}
+.mode-btn.active{box-shadow:0 0 18px rgba(255,0,34,0.18);border-color:var(--red);background:linear-gradient(90deg, rgba(255,0,34,0.06), rgba(255,0,34,0.02));}
+.profile-preview{width:48px;height:48px;border-radius:8px;object-fit:cover;border:1px solid #222;}
+
+/* Rules modal & button */
+.rules-row{display:flex;gap:12px;align-items:center;margin-top:12px;}
+.rules-btn{background:transparent;border:1px solid rgba(255,0,34,0.18);color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600;}
+.rules-btn:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(255,0,34,0.08);}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:1200;}
+.rules-modal{width:92%;max-width:980px;height:80vh;background:#070707;border-radius:12px;padding:12px;border:1px solid rgba(255,0,34,0.12);box-shadow:0 10px 40px rgba(0,0,0,0.6);display:flex;flex-direction:column;overflow:hidden;}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid rgba(255,0,34,0.04);color:#fff;}
+.modal-body{flex:1;padding:8px;}
+.modal-body iframe{width:100%;height:100%;border:0;border-radius:6px;background:#000;}
+.modal-close{background:transparent;border:0;color:#fff;font-weight:700;cursor:pointer;padding:8px 10px;border-radius:8px;}
+@media(max-width:768px){
+.form-grid{grid-template-columns:1fr;}
+.logo h1{font-size:30px;}
+.meta-row{flex-direction:column;align-items:flex-start;}
+}
+
+/* Social buttons (connect with Paradox Elite) */
+.social-section{margin:18px 0 6px;border-top:1px dashed rgba(255,0,34,0.06);padding-top:14px;display:flex;flex-direction:column;gap:10px;}
+.social-title{font-family:'Orbitron',sans-serif;color:#ff2a3a;font-size:13px;letter-spacing:1px;margin-bottom:6px;}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.social-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,0,34,0.14);
+  color:#fff;background:linear-gradient(90deg, rgba(255,0,34,0.04), rgba(0,0,0,0.12));cursor:pointer;text-decoration:none;font-weight:600;
+  transition:transform .12s ease, box-shadow .12s ease, background .12s;box-shadow:0 6px 18px rgba(255,0,34,0.03);
+}
+.social-btn svg{width:18px;height:18px;flex:0 0 18px;fill:currentColor;opacity:0.95;}
+.social-btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(255,0,34,0.12);background:linear-gradient(90deg, rgba(255,0,34,0.12), rgba(255,0,34,0.02));}
+.social-copy{font-size:13px;color:#fff;opacity:0.9;padding:6px 10px;border-radius:8px;border:1px dashed rgba(255,0,34,0.06);}
+
+@media(max-width:480px){ .social-row{justify-content:flex-start;} }
+
+    /* Responsive (mobile-first): stack layout on small screens, expand on wider screens */
+    :root{
+      --container-pad:20px;
+    }
+
+    /* Make inputs and touch targets mobile-friendly */
+    input, select, textarea, .mode-btn, .small-btn, .rules-btn, .social-btn {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      font-size:16px;
+    }
+
+    /* default small-screen layout (mobile-first) */
+    body{padding:16px;}
+    .container{
+      width:100%;
+      max-width:980px;
+      padding:20px;
+      border-radius:14px;
+      margin:0 auto;
+    }
+    .form-grid{ grid-template-columns: 1fr; gap:14px; }
+    .full{ grid-column:1/-1; }
+    .input-box input, .input-box select{ padding:14px; font-size:16px; border-radius:10px; }
+    .player-card{ padding:16px; }
+    .mode-group{ gap:8px; display:flex; width:100%; }
+    .mode-btn{ flex:1; padding:12px; text-align:center; border-radius:10px; font-size:15px; }
+    .meta-row{ flex-direction:column; gap:10px; align-items:stretch; }
+    .small-btn{ width:100%; justify-content:center; padding:12px; }
+    .profile-preview{ width:64px; height:64px; margin-top:6px; align-self:flex-start; }
+    .rules-row{ flex-direction:column; gap:8px; align-items:stretch;}
+    .rules-btn, .social-btn{ width:100%; justify-content:center; padding:12px; }
+
+    /* Social buttons stack on mobile */
+    .social-section{ padding-top:12px; }
+    .social-row{ flex-direction:column; gap:10px; align-items:stretch; }
+
+    /* Modal becomes fullscreen on mobile */
+    .rules-modal{ width:100%; height:100vh; border-radius:0; max-width:100%; }
+
+    /* Slight visual improvements for smaller screens */
+    .logo h1{ font-size:28px; }
+    .section-title{ font-size:16px; padding-left:8px; border-left-width:4px; }
+
+    /* Tablet / Desktop layout */
+    @media (min-width: 760px){
+      body{ padding:24px; }
+      .container{ padding:28px; }
+      .form-grid{ grid-template-columns: repeat(2, 1fr); gap:20px; }
+      .meta-row{ flex-direction:row; align-items:center; }
+      .small-btn{ width:auto; }
+      .profile-preview{ width:48px; height:48px; }
+      .rules-row{ flex-direction:row; align-items:center; }
+      .social-row{ flex-direction:row; flex-wrap:wrap; }
+      .rules-modal{ height:80vh; width:92%; border-radius:12px; max-width:980px; }
+      .logo h1{ font-size:36px; }
+      .section-title{ font-size:18px; }
+    }
+
+    /* Larger desktop fine-tuning */
+    @media (min-width: 1100px){
+      .container{ max-width:1000px; padding:36px; }
+      .logo h1{ font-size:42px; }
+    }
+
+    /* Accessibility: focus styles */
+    a:focus, button:focus, input:focus, select:focus {
+      outline: 3px solid rgba(255,0,34,0.14);
+      outline-offset: 2px;
+    }
+
+    /* Ensure media-friendly inputs and better stacking */
+    .input-box label{ font-size:14px; margin-bottom:8px; }
+    .input-box input, .input-box select{ width:100%; box-sizing:border-box; }
+
+    /* portal/video responsiveness (if any) */
+    .portal-video{ max-width:100%; width:100%; height:auto; border-radius:12px; display:block; }
+
+    /* make social icons accessible + larger tap area on mobile */
+    .social-btn{ font-size:15px; padding:12px; }
+    .social-btn svg{ width:20px; height:20px; }
+
+    /* ensure modal iframe is responsive and safe on mobile */
+    .rules-modal iframe{ width:100%; height:100%; }
+
+    /* small adjustments for very small screens */
+    @media(max-width:420px){
+      .profile-preview{ width:56px; height:56px; }
+      .logo h1{ font-size:26px; }
+      button[type="submit"]{ padding:14px; font-size:16px; }
+    }
+
+    /* Remove glowing text effects on registration page */
+    html, body, h1, h2, h3, h4, h5, p, a, span, label, button, input, select {
+      text-shadow: none !important;
+    }
+
+    /* Specific overrides for logo and section titles */
+    .logo h1, .section-title, .player-card h3, .social-title {
+      text-shadow: none !important;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <div class="logo">
+    <h1>PARADOX ELITE</h1>
+    <p>Official Tournament Registration for Trials
+  </div>
+
+  <iframe name="hiddenFrame" id="hiddenFrame" style="display:none;"></iframe>
+  <form id="registrationForm" action="https://script.google.com/macros/s/AKfycbwRLMuKrVnP8pTJ5HXia8lWqCbm7BsyhGmrtqqDPMvv6djxN47fOGQM0tARBrSA1oit_w/exec" method="post" enctype="multipart/form-data" target="hiddenFrame" novalidate>
+    <input type="hidden" id="modeInput" name="mode" value="duo" />
+    <h2 class="section-title">Player Information</h2>
+
+    <div class="form-grid">
+      <div class="input-box">
+        <label>Full Name</label>
+        <input type="text" id="fullName" name="fullName" required />
+      </div>
+
+      <div class="input-box">
+        <label>Email Address</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div class="input-box">
+        <label>Mobile Number</label>
+        <input type="tel" id="mobile" name="mobile" required />
+      </div>
+
+      <div class="input-box">
+        <label>CITY</label>
+        <input type="text" id="city" name="city" />
+      </div>
+
+      <div class="input-box full">
+        <label>Select Game</label>
+        <select id="gameSelect" name="game" required>
+          <option value="">Choose Game</option>
+          <option>BGMI</option>
+          <option>Free Fire MAX</option>
+        </select>
+
+        <!-- New: profile id + upload + mode (VISIBLE by default so player sees ID, attach and mode) -->
+        <div id="postGameControls" style="display:block;margin-top:12px;">
+          <div class="meta-row">
+            <input type="text" id="profileId" name="profileId" placeholder="Enter Player ID / UID" style="flex:1;padding:12px;border-radius:8px;background:#0f0f0f;border:1px solid #222;color:#fff;" />
+            <button type="button" id="attachProfileBtn" class="small-btn primary">Attach Game Profile</button>
+            <input type="file" id="profilePic" name="profilePic" accept="image/*" style="display:none" />
+            <img id="profilePreview" class="profile-preview" alt="preview" style="display:none" />
+          </div>
+
+          <div class="mode-group" role="tablist" aria-label="Select play mode">
+            <button type="button" class="mode-btn" data-mode="solo">SOLO</button>
+            <button type="button" class="mode-btn active" data-mode="duo">DUO</button>
+            <button type="button" class="mode-btn" data-mode="squad">SQUAD</button>
+          </div>
+
+          <!-- NEW: per-player profile pic upload rows + team logo -->
+          <div id="profileUploads" class="upload-rows" aria-hidden="false">
+            <div id="uploadRow1" class="upload-row">
+              <div class="upload-label">Player 1 Profile</div>
+              <button type="button" class="file-upload-btn" data-target="profile1">Upload Player 1</button>
+              <input type="file" id="profile1" name="profile1" accept="image/*" style="display:none" />
+              <img id="preview1" class="profile-preview" alt="player1" style="display:none" />
+            </div>
+
+            <div id="uploadRow2" class="upload-row">
+              <div class="upload-label">Player 2 Profile</div>
+              <button type="button" class="file-upload-btn" data-target="profile2">Upload Player 2</button>
+              <input type="file" id="profile2" name="profile2" accept="image/*" style="display:none" />
+              <img id="preview2" class="profile-preview" alt="player2" style="display:none" />
+            </div>
+
+            <div id="uploadRow3" class="upload-row">
+              <div class="upload-label">Player 3 Profile</div>
+              <button type="button" class="file-upload-btn" data-target="profile3">Upload Player 3</button>
+              <input type="file" id="profile3" name="profile3" accept="image/*" style="display:none" />
+              <img id="preview3" class="profile-preview" alt="player3" style="display:none" />
+            </div>
+
+            <div id="uploadRow4" class="upload-row">
+              <div class="upload-label">Player 4 Profile</div>
+              <button type="button" class="file-upload-btn" data-target="profile4">Upload Player 4</button>
+              <input type="file" id="profile4" name="profile4" accept="image/*" style="display:none" />
+              <img id="preview4" class="profile-preview" alt="player4" style="display:none" />
+            </div>
+
+            <div id="teamLogoRow" class="upload-row">
+              <div class="upload-label">Team Logo</div>
+              <button type="button" class="file-upload-btn primary" data-target="teamLogo">Upload Team Logo</button>
+              <input type="file" id="teamLogo" name="teamLogo" accept="image/*" style="display:none" />
+              <img id="teamLogoPreview" class="avatar-preview" alt="team logo" style="display:none" />
+            </div>
+          </div>
+
+          <!-- Rules buttons specific to selected game -->
+          <div class="rules-row" aria-hidden="false">
+            <button type="button" id="viewRulesBtn" class="rules-btn" aria-haspopup="dialog">View Rules & Regulations</button>
+            <a id="openRulesTab" class="rules-btn" href="#" target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Information (hidden for solo) -->
+    <h2 class="section-title">Team Information</h2>
+    <div id="teamSection" class="form-grid">
+      <div class="input-box">
+        <label>Team Name</label>
+        <input type="text" id="teamName" name="teamName" />
+      </div>
+
+      <!-- removed Team Leader UID per request -->
+    </div>
+
+    <h2 class="section-title">Squad Details</h2>
+
+    <!-- Player cards (we will show/hide according to selected mode) -->
+    <div id="player1" class="player-card">
+      <h3>Player 1 (Leader)</h3>
+      <div class="form-grid">
+        <div class="input-box">
+          <label>IGN</label>
+          <input type="text" class="p-ign" id="p1_ign" name="player1_ign" required />
+        </div>
+        <div class="input-box">
+          <label>UID</label>
+          <input type="text" class="p-uid" id="p1_uid" name="player1_uid" required />
+        </div>
+      </div>
+    </div>
+
+    <div id="player2" class="player-card">
+      <h3>Player 2</h3>
+      <div class="form-grid">
+        <div class="input-box">
+          <label>IGN</label>
+          <input type="text" class="p-ign" id="p2_ign" name="player2_ign" />
+        </div>
+        <div class="input-box">
+          <label>UID</label>
+          <input type="text" class="p-uid" id="p2_uid" name="player2_uid" />
+        </div>
+      </div>
+    </div>
+
+    <div id="player3" class="player-card">
+      <h3>Player 3</h3>
+      <div class="form-grid">
+        <div class="input-box">
+          <label>IGN</label>
+          <input type="text" class="p-ign" id="p3_ign" name="player3_ign" />
+        </div>
+        <div class="input-box">
+          <label>UID</label>
+          <input type="text" class="p-uid" id="p3_uid" name="player3_uid" />
+        </div>
+      </div>
+    </div>
+
+    <div id="player4" class="player-card">
+      <h3>Player 4</h3>
+      <div class="form-grid">
+        <div class="input-box">
+          <label>IGN</label>
+          <input type="text" class="p-ign" id="p4_ign" name="player4_ign" />
+        </div>
+        <div class="input-box">
+          <label>UID</label>
+          <input type="text" class="p-uid" id="p4_uid" name="player4_uid" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional substitute kept but hidden by default -->
+    <div id="substitute" class="player-card" style="display:none;">
+      <h3>Substitute Player</h3>
+      <div class="form-grid">
+        <div class="input-box">
+          <label>IGN</label>
+          <input type="text" class="p-ign" id="sub_ign" name="sub_ign" />
+        </div>
+        <div class="input-box">
+          <label>UID</label>
+          <input type="text" class="p-uid" id="sub_uid" name="sub_uid" />
+        </div>
+      </div>
+    </div>
+
+    <div class="checkbox">
+      <input type="checkbox" id="agree" name="agree" required />
+      <label for="agree">I agree to all tournament rules and regulations.</label>
+    </div>
+
+    <!-- Social connect: logos + links -->
+    <div class="social-section" aria-label="Connect with Paradox Elite">
+      <div class="social-title">Connect with Paradox Elite Community on</div>
+      <div class="social-row">
+        <a class="social-btn" href='https://www.facebook.com/share/1UBxp9HJBU/' target="_blank" rel="noopener noreferrer" aria-label="Paradox Elite on Facebook">
+          <!-- Facebook SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H8.9v-2.9h1.5V9.1c0-1.5.9-2.4 2.3-2.4.7 0 1.4.1 1.4.1v1.6h-.8c-.8 0-1 0-1 1v1.3h1.7l-.3 2.9h-1.4v7A10 10 0 0022 12z"/></svg>
+          Facebook
+        </a>
+
+        <a class="social-btn" href='https://x.com/paradoxelite_' target="_blank" rel="noopener noreferrer" aria-label="Paradox Elite on X">
+          <!-- Twitter / X SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 5.8c-.6.3-1.2.6-1.9.7.7-.4 1.2-1 1.4-1.8-.7.4-1.5.7-2.3.9C17.9 4.6 16.7 4 15.4 4c-2 0-3.5 1.8-3 3.6C9.7 7.3 7.3 6 5.6 4.3c-.9 1.5-.2 3.5 1.2 4.4-.5 0-1-.1-1.4-.4v.1c0 1.7 1.2 3.2 2.9 3.5-.5.1-1.1.1-1.6.1.5 1.6 2 2.7 3.7 2.7-1.3 1-2.9 1.6-4.6 1.6H6c1.8 1.1 3.8 1.8 6 1.8 7.2 0 11.2-6 11.2-11.2v-.5c.8-.6 1.5-1.3 2-2.1-.7.3-1.5.6-2.3.6z"/></svg>
+          X / Twitter
+        </a>
+
+        <a class="social-btn" href='https://www.instagram.com/paradox._.elite?igsh=eXFjaWZlN29vNTRl' target="_blank" rel="noopener noreferrer" aria-label="Paradox Elite on Instagram">
+          <!-- Instagram SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.1A4.9 4.9 0 1112 17a4.9 4.9 0 010-8.9zM19.5 6.1a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z"/></svg>
+          Instagram
+        </a>
+
+        <a class="social-btn" href='https://youtube.com/@paradoxelite.esports?si=_I0Y78WaPQapHoS6' target="_blank" rel="noopener noreferrer" aria-label="Paradox Elite on YouTube">
+          <!-- YouTube SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7s-.2-1.6-.8-2.3c-.8-.9-1.6-.9-2-1C16.6 3.2 12 3.2 12 3.2h-.1s-4.6 0-8.2.5c-.4 0-1.2.1-2 .9C1.2 5.4 1 7 1 7S1 8.9 1.1 10.8c.1 1.9.4 3.7.4 3.7s.2 1.6.8 2.3c.8.9 1.8.8 2.3.9 1.7.1 7 .4 7 .4s4.6 0 8.2-.5c.4 0 1.2-.1 2-.9.6-.7.8-2.3.8-2.3s.3-1.8.4-3.7C23 8.9 23 7 23 7zM10 15V9l5 3-5 3z"/></svg>
+          YouTube
+        </a>
+
+        <a class="social-btn" href="https://chat.whatsapp.com/HXpEtDzlt8i7kws7Okp5gG" target="_blank" rel="noopener noreferrer" aria-label="Paradox Elite on WhatsApp">
+          <!-- Inline WhatsApp SVG (uses currentColor) -->
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:18px;height:18px;flex:0 0 18px;">
+            <path d="M20.52 3.48A11.88 11.88 0 0012 0C5.37 0 .02 5.35.02 12c0 2.12.56 4.18 1.62 6.01L0 24l6.28-1.64A11.94 11.94 0 0012 24c6.63 0 12-5.35 12-12 0-3.21-1.25-6.22-3.48-8.52zM17.3 14.6c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.5.1-.2.2-.7.7-.9.9-.2.1-.4.1-.6 0-.2-.1-.8-.3-1.5-.9-.6-.6-1-1.2-1.1-1.5-.1-.2 0-.4.1-.5.1-.1.2-.3.3-.5.1-.2.1-.3.2-.5.1-.2 0-.4-.1-.6-.1-.2-.5-1.2-.7-1.7-.2-.5-.4-.4-.5-.4-.1 0-.3 0-.5 0-.2 0-.5.1-.8.4-.3.3-1 .9-1 2.2 0 1.2.9 2.4 1 2.6.1.2 1.6 2.7 3.8 3.9 2.7 1.1 2.7 0 3.2 0 .5 0 1.6-.7 1.9-1.2.3-.5.3-1 .2-1.2-.2-.1-.4-.2-.7-.3z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <a class="social-btn" href='https://discord.gg/9UbExr4k' target="_blank" rel="noopener noreferrer" aria-label="Paradox Elite on Discord" id="discordLink">
+          <!-- Discord SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5S18.9 2 16.6 2c0 0-.4 1.1-1.4 2.1C13.8 3 12.9 2.9 12 2.9c-.9 0-1.8.1-3.2.3C7.8 3.1 7.5 2 7.5 2 5.1 2 3.6 3.5 3.6 3.5 2 6.1 2 8.7 2 8.7s1.2 1.2 2.2 2c1.8 1.2 3.3 1.8 3.3 1.8l-.5 2c2.2 0 4.3-.2 6.3-.8l.5-2s1.6-.5 3.3-1.8c1-.8 2.2-2 2.2-2s0-2.6-1.6-5.2z"/></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+
+    <button type="submit">REGISTER NOW</button>
+  </form>
+</div>
+
+<!-- Rules modal (hidden by default) -->
+<div id="rulesOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="rules-modal" role="document">
+    <div class="modal-header">
+      <div id="modalTitle">Tournament Rules & Regulations</div>
+      <div>
+        <a id="openRulesExternal" href="#" target="_blank" rel="noopener noreferrer" class="rules-btn" style="margin-right:8px;">Open External</a>
+        <button id="closeRules" class="modal-close" aria-label="Close rules">CLOSE</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <iframe id="rulesFrame" src="" title="Tournament Rules PDF"></iframe>
+      <div id="modalFallback" style="display:none;padding:12px;color:#fff;background:rgba(255,0,34,0.03);border-radius:8px;margin-top:12px;">
+        The rules preview may be blocked by the document host. If the preview does not load, please open the rules in a new tab.
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="fallbackOpenExternal" class="rules-btn" href="#" target="_blank" rel="noopener noreferrer">Open Rules in New Tab</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+(function(){
+  const game = document.getElementById('gameSelect');
+  const postControls = document.getElementById('postGameControls');
+  const attachBtn = document.getElementById('attachProfileBtn');
+  const fileInput = document.getElementById('profilePic');
+  const preview = document.getElementById('profilePreview');
+  const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+  const teamSection = document.getElementById('teamSection');
+  const uploadRows = {
+    1: document.getElementById('uploadRow1'),
+    2: document.getElementById('uploadRow2'),
+    3: document.getElementById('uploadRow3'),
+    4: document.getElementById('uploadRow4')
+  };
+  const profileInputs = {
+    1: document.getElementById('profile1'),
+    2: document.getElementById('profile2'),
+    3: document.getElementById('profile3'),
+    4: document.getElementById('profile4'),
+    teamLogo: document.getElementById('teamLogo')
+  };
+  // make post controls visible immediately for better discoverability
+  if(postControls) postControls.style.display = 'block';
+
+  // Rules elements
+  const viewBtn = document.getElementById('viewRulesBtn');
+  const openTab = document.getElementById('openRulesTab');
+  const openExternal = document.getElementById('openRulesExternal');
+  const overlay = document.getElementById('rulesOverlay');
+  const frame = document.getElementById('rulesFrame');
+  const closeBtn = document.getElementById('closeRules');
+  const modalTitle = document.getElementById('modalTitle');
+
+  // Map game names to PDF URLs - replace with real links
+  const RULES_MAP = {
+    'BGMI': 'https://docs.google.com/document/d/1Cj3n70PSnCsYkToMjGlWuSV27svfafupOwidsBFaIEU/edit?usp=drive_link',
+    'Free Fire MAX': 'https://docs.google.com/document/d/1EqIx5_WpKVuPhdPmIOh7vcuw16kc4pefSG8HiZaBGAs/edit?usp=drive_link'
+  };
+
+  function setRulesLinksFor(gameName){
+    const pdf = RULES_MAP[gameName] || '';
+    openTab.href = pdf || '#';
+    openExternal.href = pdf || '#';
+    // preload into iframe only if a valid URL exists
+    frame.src = pdf || '';
+    // update modal title
+    modalTitle.textContent = pdf ? `${gameName} - Rules & Regulations` : 'Tournament Rules & Regulations';
+    // toggle view button disabled state if no PDF
+    viewBtn.disabled = !pdf;
+    openTab.style.opacity = pdf ? '1' : '0.5';
+    openTab.setAttribute('aria-disabled', pdf ? 'false' : 'true');
+  }
+
+  // show profile & mode controls when a game is selected (still visible by default)
+  game.addEventListener('change', ()=> {
+    if (game.value){
+      postControls.style.display = 'block';
+      setRulesLinksFor(game.value);
+    } else {
+      // keep controls visible but clear rules links
+      postControls.style.display = 'block';
+      setRulesLinksFor('');
+    }
+  });
+
+  // attach profile pic (single)
+  attachBtn.addEventListener('click', ()=> fileInput.click());
+  fileInput.addEventListener('change', (e)=>{
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    const url = URL.createObjectURL(f);
+    preview.src = url;
+    preview.style.display = 'inline-block';
+  });
+
+  /* ========== per-player avatar upload wiring ========== */
+  // open corresponding hidden file input when upload button clicked
+  const uploadButtons = Array.from(document.querySelectorAll('.file-upload-btn'));
+  uploadButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.target;
+      const input = document.getElementById(targetId);
+      if(input) input.click();
+    });
+  });
+
+  // wire preview for each input
+  function wirePreview(inputId, previewId){
+    const input = document.getElementById(inputId);
+    const img = document.getElementById(previewId);
+    if(!input || !img) return;
+    input.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if(!f){ img.style.display='none'; img.src=''; return; }
+      if(img.src && img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
+      const url = URL.createObjectURL(f);
+      img.src = url;
+      img.style.display = 'inline-block';
+    });
+  }
+  wirePreview('profile1','preview1');
+  wirePreview('profile2','preview2');
+  wirePreview('profile3','preview3');
+  wirePreview('profile4','preview4');
+  wirePreview('teamLogo','teamLogoPreview');
+  /* ========== end avatar wiring ========== */
+
+  function setMode(mode){
+    const modeInput = document.getElementById('modeInput'); if(modeInput) modeInput.value = mode;
+    // reset active classes
+    modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    if(mode === 'solo'){
+      teamSection.style.display = 'none';
+      // show only player1
+      player1.style.display = 'block';
+      player2.style.display = 'none';
+      player3.style.display = 'none';
+      player4.style.display = 'none';
+      // make player1 required
+      player1.querySelectorAll('.p-ign, .p-uid').forEach(i=>i.required=true);
+      player2.querySelectorAll('.p-ign, .p-uid').forEach(i=>i.required=false);
+      player3.querySelectorAll('.p-ign, .p-uid').forEach(i=>i.required=false);
+      player4.querySelectorAll('.p-ign, .p-uid').forEach(i=>i.required=false);
+      // show only first avatar upload
+      updateProfileUploadFields('solo');
+    } else if(mode === 'duo'){
+      teamSection.style.display = 'grid';
+      player1.style.display = 'block';
+      player2.style.display = 'block';
+      player3.style.display = 'none';
+      player4.style.display = 'none';
+      player1.querySelectorAll('.p-ign, .p-uid').forEach(i=>i.required=true);
+      player2.querySelectorAll('.p-ign, .p-uid').forEach(i=>i.required=true);
+      player3.querySelectorAll('.p-ign, .p-uid').forEach(i=>i.required=false);
+      player4.querySelectorAll('.p-uid').forEach(i=>i.required=false);
+      updateProfileUploadFields('duo');
+    } else { // squad
+      teamSection.style.display = 'grid';
+      player1.style.display = 'block';
+      player2.style.display = 'block';
+      player3.style.display = 'block';
+      player4.style.display = 'block';
+      player1.querySelectorAll('.p-ign, .p-uid').forEach(i=>i.required=true);
+      player2.querySelectorAll('.p-ign, .p-uid').forEach(i=>i.required=true);
+      player3.querySelectorAll('.p-ign, .p-uid').forEach(i=>i.required=true);
+      player4.querySelectorAll('.p-uid').forEach(i=>i.required=true);
+      updateProfileUploadFields('squad');
+    }
+  }
+
+  // bind mode buttons
+  modeBtns.forEach(b => {
+    b.addEventListener('click', ()=> setMode(b.dataset.mode));
+  });
+
+  // default mode - keep duo selected
+  setMode('duo');
+
+  // Rules modal controls
+  function openModal(){
+    // ensure a game with PDF is selected
+    const selectedGame = game.value;
+    const pdf = RULES_MAP[selectedGame];
+    if(!pdf){
+      alert('No rules PDF available for the selected game.');
+      return;
+    }
+    overlay.style.display = 'flex';
+    overlay.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+
+    // set iframe and setup fallback if embedding is blocked (Google Docs often blocks framing)
+    frame.src = pdf;
+    const fallback = document.getElementById('modalFallback');
+    const fallbackOpen = document.getElementById('fallbackOpenExternal');
+    if(fallbackOpen) fallbackOpen.href = pdf;
+    // hide fallback on successful load
+    let loaded = false;
+    frame.onload = function(){ loaded = true; if(fallback) fallback.style.display = 'none'; };
+    // show fallback if not loaded within 1200ms (likely blocked)
+    setTimeout(()=>{ if(!loaded && fallback) fallback.style.display = 'block'; }, 1200);
+  }
+  function closeModal(){
+    overlay.style.display = 'none';
+    overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  viewBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e)=>{
+    if(e.target === overlay) closeModal();
+  });
+
+  // also update links if page loads with a preselected game (optional)
+  if(game.value){
+    postControls.style.display = 'block';
+    setRulesLinksFor(game.value);
+  } else {
+    setRulesLinksFor('');
+  }
+
+  // Replace existing submit handler with this enhanced sender (sends JSON to your Apps Script)
+  document.getElementById('registrationForm').addEventListener('submit', async function(e){
+    const USE_HIDDEN_IFRAME = true; // set to true to post form to hidden iframe (no CORS)
+    // minimal client-side validation before allowing normal form POST
+    const game = document.getElementById('gameSelect').value;
+    const profileIdVal = (document.getElementById('profileId')||{}).value || '';
+    const mode = (document.querySelector('.mode-btn.active')||{}).dataset.mode || 'duo';
+    if(game && !profileIdVal.trim()){
+      alert('Please enter your Profile / UID for the selected game.');
+      e.preventDefault();
+      return;
+    }
+    if(mode !== 'solo' && !document.getElementById('teamName').value.trim()){
+      alert('Please provide Team Name for Duo/Squad registration.');
+      e.preventDefault();
+      return;
+    }
+    if(USE_HIDDEN_IFRAME){
+      console.log('Submitting via hidden iframe (browser will POST the form).');
+      // allow default submit to proceed (form target is the hidden iframe)
+      return;
+    }
+
+    // helper: read file input to data URL (or return null)
+    const fileToDataURL = (inputEl) => {
+      if(!inputEl || !inputEl.files || !inputEl.files[0]) return Promise.resolve(null);
+      return new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(fr.result);
+        fr.onerror = () => reject(new Error('file read error'));
+        fr.readAsDataURL(inputEl.files[0]);
+      });
+    };
+
+    // gather basic fields
+    const payload = {
+      fullName: (document.getElementById('fullName')||{}).value || '',
+      email: (document.getElementById('email')||{}).value || '',
+      mobile: (document.getElementById('mobile')||{}).value || '',
+      city: (document.getElementById('city')||{}).value || '',
+      discord: (document.getElementById('discord')||{}).value || '',
+      game: game,
+      profileId: profileIdVal,
+      teamName: (document.getElementById('teamName')||{}).value || '',
+      mode: mode,
+      players: []
+    };
+
+    // collect player IGN/UID and requested avatar inputs
+    const maxPlayers = mode === 'solo' ? 1 : mode === 'duo' ? 2 : 4;
+    for(let i=1;i<=maxPlayers;i++){
+      const card = document.getElementById('player'+i);
+      const ign = card ? (card.querySelector('.p-ign')||{}).value || '' : '';
+      const uid = card ? (card.querySelector('.p-uid')||{}).value || '' : '';
+      const avatarInput = document.getElementById('profile'+i);
+      payload.players.push({ slot: i, ign, uid, avatarFileInputId: avatarInput ? avatarInput.id : null });
+    }
+
+    // read avatar images (data URLs) and team logo (if provided)
+    try{
+      // read all avatar inputs in parallel
+      const avatarPromises = [];
+      for(let i=1;i<=maxPlayers;i++){
+        const inp = document.getElementById('profile'+i);
+        avatarPromises.push(fileToDataURL(inp));
+      }
+      const avatars = await Promise.all(avatarPromises);
+      payload.players.forEach((p, idx) => p.avatar = avatars[idx] || null);
+
+      // team logo (optional)
+      const teamLogoData = await fileToDataURL(document.getElementById('teamLogo'));
+      payload.teamLogo = teamLogoData || null;
+
+      // also include the single attached profilePic (if used)
+      const singleProfilePic = await fileToDataURL(document.getElementById('profilePic'));
+      payload.attachedProfilePic = singleProfilePic || null;
+
+      // send to Google Apps Script endpoint via Netlify Function proxy to avoid CORS
+      // After deploying the site to Netlify the relative function URL will be '/.netlify/functions/proxy'
+      const ENDPOINT = '/.netlify/functions/proxy';
+
+      console.log('Submitting registration payload', payload);
+
+      // Send as URL-encoded form to avoid CORS preflight (Apps Script often blocks OPTIONS)
+      const formBody = new URLSearchParams();
+      formBody.append('payload', JSON.stringify(payload));
+
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: formBody.toString()
+      });
+
+      // log response details for debugging CORS / server issues
+      console.log('Response status:', res.status, 'OK?', res.ok);
+      const rawText = await res.text();
+      console.log('Response body (raw):', rawText);
+
+      // attempt parse response as JSON when possible
+      let json;
+      try { json = JSON.parse(rawText); } catch (e) { json = null; }
+
+      if(res.ok){
+        alert('Registration Successful');
+        // reset form and previews
+        this.reset();
+        ['preview1','preview2','preview3','preview4','teamLogoPreview','profilePreview'].forEach(id=>{
+          const img = document.getElementById(id);
+          if(img){ img.style.display='none'; if(img.src && img.src.startsWith('blob:')) URL.revokeObjectURL(img.src); img.src = ''; }
+        });
+        // restore UI defaults
+        if(postControls) postControls.style.display = 'block';
+        setTimeout(()=> { if(typeof setMode === 'function') setMode('duo'); }, 80);
+      } else {
+        console.error('submit error', res.status, json);
+        alert('Submission failed. Try again or contact admin.');
+      }
+    }catch(err){
+      console.error(err);
+      alert('Failed to read files or submit. Check console for details.');
+    }
+  });
+
+  // copy discord invite helper
+  const copyBtn = document.getElementById('copyDiscordInvite');
+  const discordInvite = 'https://discord.gg/YOUR_INVITE';
+  if(copyBtn){
+    copyBtn.addEventListener('click', async () => {
+      try{
+        await navigator.clipboard.writeText(discordInvite);
+        copyBtn.textContent = 'Invite Copied ✓';
+        setTimeout(()=> { copyBtn.textContent = 'Copy Discord Invite'; }, 2200);
+      }catch{
+        window.open(discordInvite, '_blank', 'noopener');
+      }
+    });
+  }
+
+  function updateProfileUploadFields(mode){
+    // Show/hide upload rows and toggle required on file inputs
+    if(mode === 'solo'){
+      // show only player1
+      for(let i=1;i<=4;i++){
+        if(uploadRows[i]) uploadRows[i].style.display = (i===1 ? 'flex' : 'none');
+        if(profileInputs[i]) profileInputs[i].required = (i===1);
+      }
+      if(profileInputs.teamLogo) profileInputs.teamLogo.required = false;
+      if(teamSection) teamSection.style.display = 'none';
+    } else if(mode === 'duo'){
+      for(let i=1;i<=4;i++){
+        if(uploadRows[i]) uploadRows[i].style.display = (i<=2 ? 'flex' : 'none');
+        if(profileInputs[i]) profileInputs[i].required = (i<=2);
+      }
+      if(profileInputs.teamLogo) profileInputs.teamLogo.required = true;
+      if(teamSection) teamSection.style.display = 'grid';
+    } else { // squad
+      for(let i=1;i<=4;i++){
+        if(uploadRows[i]) uploadRows[i].style.display = 'flex';
+        if(profileInputs[i]) profileInputs[i].required = true;
+      }
+      if(profileInputs.teamLogo) profileInputs.teamLogo.required = true;
+      if(teamSection) teamSection.style.display = 'grid';
+    }
+  }
+
+  // bind mode buttons and keep visual active class
+  modeBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      modeBtns.forEach(x => x.classList.toggle('active', x === b));
+      const mode = b.dataset.mode;
+      updateProfileUploadFields(mode);
+
+      // mirror other UI behavior (player cards etc.) if setMode exists elsewhere
+      if(typeof setMode === 'function') setMode(mode);
+    });
+  });
+
+  // initialize according to active button or default to duo
+  const activeBtn = document.querySelector('.mode-btn.active') || modeBtns.find(m=>m.dataset.mode==='duo');
+  const initialMode = activeBtn ? activeBtn.dataset.mode : 'duo';
+  modeBtns.forEach(x => x.classList.toggle('active', x.dataset.mode === initialMode));
+  updateProfileUploadFields(initialMode);
+
+  // cleanup blob URLs on unload to avoid memory leak
+  window.addEventListener('beforeunload', ()=>{
+    ['preview1','preview2','preview3','preview4','teamLogoPreview','profilePreview'].forEach(id=>{
+      const img = document.getElementById(id);
+      if(img && img.src && img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
+    });
+  });
+})();
+</script>
+
+<!-- small accessibility: focus-visible style (improve keyboard users) -->
+<script>
+  (function(){
+    // hide file preview URL objects on page unload to avoid memory leaks
+    window.addEventListener('beforeunload', ()=> {
+      const img = document.getElementById('profilePreview');
+      if(img && img.src && img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
+    });
+    // ensure the rules modal can be closed with Escape
+    document.addEventListener('keydown', (e)=>{
+      const overlay = document.getElementById('rulesOverlay');
+      if(e.key === 'Escape' && overlay && overlay.style.display === 'flex'){
+        document.getElementById('closeRules').click();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

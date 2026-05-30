@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paradox Elite | Esports Tournament Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;500;600;700&family=Orbitron:wght@600;700;800&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4" />
+
+    <!-- Preloader styles -->
+    <style>
+      /* Preloader */
+      :root{
+        --bg:#030203;
+        --red:#ff0022;
+        --soft-red: rgba(255,0,34,0.14);
+        --glow: 0 0 18px rgba(255,0,34,0.45), 0 0 60px rgba(255,0,34,0.14);
+      }
+      body.preloader-active{ overflow:hidden; }
+      .preloader{
+        position:fixed;
+        inset:0;
+        z-index:99999;
+        background:linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(8,0,0,0.95) 60%), radial-gradient(800px 300px at 10% 20%, rgba(255,0,34,0.06), transparent 20%);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        backface-visibility:hidden;
+        -webkit-font-smoothing:antialiased;
+        transition:opacity .7s ease, transform .7s ease, visibility .7s;
+      }
+      .preloader-hidden{ opacity:0; visibility:hidden; transform:scale(.98); pointer-events:none; }
+
+      .preloader-inner{
+        text-align:center;
+        color:#fff;
+      }
+
+      .logo-anim{
+        display:inline-block;
+        transform-origin:center;
+        animation:popIn .9s cubic-bezier(.2,.9,.2,1);
+      }
+
+      .logo-mark{
+        font-family:'Orbitron', sans-serif;
+        color:var(--red);
+        font-size:48px;
+        letter-spacing:2px;
+        text-shadow: var(--glow);
+        display:block;
+        line-height:1;
+        transform:translateZ(0);
+        -webkit-font-smoothing:antialiased;
+      }
+
+      .logo-text{
+        font-family:'Exo 2', sans-serif;
+        font-weight:700;
+        color:#fff;
+        font-size:22px;
+        letter-spacing:6px;
+        margin-top:6px;
+        text-transform:uppercase;
+        mix-blend-mode:screen;
+        text-shadow: 0 0 8px rgba(255,0,34,0.24), 0 0 30px rgba(255,0,34,0.06);
+      }
+
+      /* Flicker & scan line */
+      .scan-line{
+        position:relative;
+        height:6px;
+        margin:14px auto 12px;
+        width:260px;
+        background:linear-gradient(90deg, transparent 0%, rgba(255,0,34,0.06) 30%, rgba(255,255,255,0.06) 50%, rgba(255,0,34,0.06) 70%, transparent 100%);
+        overflow:hidden;
+        border-radius:999px;
+        box-shadow: inset 0 0 20px rgba(255,0,34,0.02);
+      }
+      .scan-line::after{
+        content:"";
+        position:absolute;
+        left:-40%;
+        top:0;
+        bottom:0;
+        width:40%;
+        background:linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+        transform:skewX(-15deg);
+        animation:scan 2.2s linear infinite;
+      }
+
+      @keyframes scan{
+        0%{ left:-40%; opacity:.6;}
+        50%{ left:60%; opacity:1;}
+        100%{ left:120%; opacity:.6;}
+      }
+
+      @keyframes popIn{
+        0%{ transform: translateY(18px) scale(.96); opacity:0; filter:blur(2px) }
+        60%{ transform: translateY(-6px) scale(1.02); opacity:1; filter:blur(0) }
+        100%{ transform: translateY(0) scale(1); opacity:1; filter:blur(0) }
+      }
+
+      /* Progress meter */
+      .loader-meter{
+        width:320px;
+        height:8px;
+        margin:16px auto 0;
+        background:rgba(255,255,255,0.03);
+        border-radius:999px;
+        box-shadow: 0 0 40px rgba(255,0,34,0.02) inset;
+        overflow:hidden;
+      }
+      .meter-fill{
+        width:6%;
+        height:100%;
+        background:linear-gradient(90deg, var(--red), #ff6a6a);
+        box-shadow: var(--glow);
+        transition: width .7s cubic-bezier(.2,.9,.2,1);
+      }
+
+      /* Auth buttons in header (neon red theme) */
+      .site-header { display:flex; align-items:center; gap:18px; justify-content:space-between; padding:18px 28px; z-index:20; position:relative; }
+      .site-header .site-nav { display:flex; gap:14px; align-items:center; }
+      .auth-group { display:flex; gap:10px; align-items:center; margin-left:12px; }
+
+      .auth-btn{
+        font-family: 'Rajdhani', sans-serif;
+        font-weight:600;
+        padding:8px 14px;
+        border-radius:12px;
+        letter-spacing:0.6px;
+        text-decoration:none;
+        color:#fff;
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        transition: transform .16s ease, box-shadow .12s ease, opacity .12s;
+        will-change:transform;
+      }
+
+      .auth-btn.login{
+        background:transparent;
+        border:1px solid rgba(255,0,34,0.15);
+        color:rgba(255,255,255,0.9);
+        box-shadow: 0 4px 18px rgba(0,0,0,0.6) inset;
+        padding:7px 12px;
+      }
+
+      .auth-btn.signup{
+        background: linear-gradient(90deg, rgba(255,0,34,0.14), rgba(255,80,80,0.06));
+        border: 1px solid rgba(255,0,34,0.28);
+        box-shadow: 0 6px 28px rgba(255,0,34,0.12), 0 0 20px rgba(255,0,34,0.18);
+        color: #fff;
+        padding:9px 16px;
+      }
+
+      .auth-btn.signup::after{
+        content:'';
+        display:block;
+        width:6px;height:6px;border-radius:50%;
+        background:var(--red);
+        box-shadow: 0 0 12px rgba(255,0,34,0.9);
+        transform:translateY(-1px);
+      }
+
+      .auth-btn:hover{ transform:translateY(-3px) scale(1.02); opacity:0.98; }
+      .auth-btn:active{ transform:translateY(-1px) scale(.995); }
+
+      /* small screens: compact header */
+      @media (max-width:720px){
+        .auth-group { gap:8px; }
+        .auth-btn { padding:7px 10px; border-radius:10px; font-size:13px; }
+        .auth-btn.signup::after{ display:none; }
+      }
+
+      /* small devices adjust */
+      @media (max-width:480px){
+        .logo-mark{ font-size:36px; }
+        .logo-text{ font-size:14px; letter-spacing:4px; }
+        .loader-meter{ width:220px; }
+      }
+
+      /* Responsive nav + hamburger */
+      .nav-toggle{ display:none; width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,0,34,0.08); background:transparent; align-items:center; justify-content:center; cursor:pointer; }
+      .nav-toggle span{ display:block; width:18px;height:2px;background:rgba(255,255,255,0.9); margin:3px 0; transition:transform .22s, opacity .22s; }
+      /* mobile: hide full nav, show hamburger */
+      @media (max-width: 880px){
+        .site-header{ padding:14px; gap:12px; }
+        .site-nav{ position:fixed; top:72px; right:12px; background:linear-gradient(180deg, rgba(10,10,10,0.95), rgba(6,6,6,0.95)); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px; box-shadow:0 8px 40px rgba(0,0,0,0.6); transform:translateY(-10px) scale(.98); opacity:0; pointer-events:none; transition:opacity .28s, transform .28s; min-width:200px; border:1px solid rgba(255,0,34,0.08); }
+        .site-nav a{ padding:10px 12px; display:block; border-radius:8px; }
+        .nav-toggle{ display:flex; }
+        .site-header.nav-open .site-nav{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+      }
+
+      /* Make hero stack on narrow screens */
+      .hero { display:flex; gap:18px; align-items:flex-start; }
+      @media (max-width: 880px){
+        .hero{ flex-direction:column; align-items:stretch; padding:18px 12px; }
+        .arena-panel{ order:2; }
+        .hero-copy{ order:1; }
+        .hero h1{ font-size:44px; line-height:1; }
+      }
+
+      /* Improve text legibility on small screens */
+      @media (max-width:480px){
+        .hero h1{ font-size:32px; }
+        .hero-subline, .eyebrow { font-size:14px; }
+        .button.primary, .button.ghost { padding:12px 14px; font-size:15px; }
+      }
+
+      /* Remove glowing text effects globally (override existing neon/text-shadow rules) */
+      html, body, h1, h2, h3, h4, h5, h6, p, a, span, button, label, input, select {
+        text-shadow: none !important;
+      }
+
+      /* If any neon/glow applied via custom classes, neutralize common ones */
+      .logo-mark, .logo-text, .details-title, .section-title, .player-card h3, .social-title, .brand {
+        text-shadow: none !important;
+      }
+
+      /* Remove top auth area - buttons moved to bottom tab */
+      .site-header .auth-group { display: none !important; }
+
+      /* Bottom tab / sticky nav */
+      .bottom-tab {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 99999;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-around;
+        padding: 10px 12px;
+        background: rgba(6,6,6,0.96);
+        border-top: 1px solid rgba(255,0,34,0.06);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 -6px 30px rgba(0,0,0,0.6);
+      }
+
+      /* Neon tab buttons */
+      .bottom-tab .tab-btn {
+        position: relative;
+        flex: 1;
+        max-width: 200px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: linear-gradient(180deg,#2a0000,#4b0000);
+        color: #fff;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-decoration: none;
+        border: 1px solid rgba(255,0,34,0.18);
+        box-shadow: 0 2px 8px rgba(255,0,34,0.12), 0 0 18px rgba(255,0,34,0.08);
+        transition: transform .12s ease, box-shadow .2s ease, background .12s;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Primary neon (Sign Up / CTA) */
+      .bottom-tab .tab-btn.primary {
+        background: linear-gradient(90deg, #ff0033, #ff4455);
+        border-color: rgba(255,80,80,0.22);
+        box-shadow: 0 8px 30px rgba(255,0,34,0.28), 0 0 40px rgba(255,0,34,0.25);
+        animation: neonPulse 2.6s ease-in-out infinite;
+      }
+
+      /* Hover / active */
+      .bottom-tab .tab-btn:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 14px 48px rgba(255,0,34,0.28), 0 0 60px rgba(255,0,34,0.36);
+      }
+      .bottom-tab .tab-btn:active {
+        transform: translateY(-2px) scale(.995);
+      }
+
+      /* Neon pulse keyframes for primary CTA */
+      @keyframes neonPulse {
+        0% { box-shadow: 0 6px 24px rgba(255,0,34,0.14), 0 0 30px rgba(255,0,34,0.08); }
+        50% { box-shadow: 0 10px 38px rgba(255,0,34,0.22), 0 0 56px rgba(255,0,34,0.18); }
+        100% { box-shadow: 0 6px 24px rgba(255,0,34,0.14), 0 0 30px rgba(255,0,34,0.08); }
+      }
+
+      /* Keep good contrast and touch targets */
+      .bottom-tab .tab-btn { color: #fff; font-size: 14px; padding: 12px; }
+      @media (max-width: 420px) {
+        .bottom-tab { gap: 6px; padding: 8px; }
+        .bottom-tab .tab-btn { padding: 10px; font-size: 13px; border-radius: 10px; }
+      }
+
+      /* Prevent content being hidden behind tab */
+      body { padding-bottom: 96px; }
+    </style>
+  </head>
+  <body class="preloader-active">
+    <!-- Preloader markup -->
+    <div id="preloader" class="preloader" role="status" aria-label="Loading Paradox Elite">
+      <div class="preloader-inner" aria-hidden="false">
+        <div class="logo-anim" aria-hidden="true">
+          <span class="logo-mark">$id</span>
+          <span class="logo-text">PARADOX ELITE</span>
+        </div>
+        <div class="scan-line" aria-hidden="true"></div>
+        <div class="loader-meter" aria-hidden="true">
+          <div class="meter-fill" id="meterFill" style="width:6%"></div>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Paradox Elite home">
+        <span class="brand-mark">$id</span>
+        <span>Paradox Elite by SID</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#tournaments">Tournaments</a>
+        <a href="#register">Register</a>
+        <a href="#players">Players</a>
+        <a href="#teams">Teams</a>
+        <a href="#dashboard">Admin</a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="hero section-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Build For Gamers</p>
+          <h1>Paradox</h1><br />
+          <h1>Elite</h1>
+          <p class="creator-line">by SID</p>
+          <p class="hero-subline">BGMI & Free Fire registrations open</p>
+          <div class="countdown-panel" aria-label="Countdown to May 29 trial tournament">
+            <span class="countdown-label">Tournament Starts In</span>
+            <div class="countdown-timer" id="countdownTimer">
+              <span><strong id="countdownDays">00</strong>Days</span>
+              <span><strong id="countdownHours">00</strong>Hours</span>
+              <span><strong id="countdownMinutes">00</strong>Min</span>
+              <span><strong id="countdownSeconds">00</strong>Sec</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" href='https://docs.google.com/forms/d/e/1FAIpQLSfLxOmsy-AriLJ3LS-wKEyexE57iypbvQkwBKJfwmVOE_3lkg/viewform?usp=send_form'>Register Player</a>
+            <a class="button ghost" href="events.html">View Events</a>
+          </div>
+        </div>
+        <div class="arena-panel" aria-label="Tournament status panel">
+          <div class="arena-screen">
+            <div class="scan-line"></div>
+            <div class="arena-score">
+              <span>Live Slots</span>
+              <strong>May 29</strong>
+            </div>
+            <div class="versus-row">
+              <div>
+                <b>BGMI</b>
+                <span class="hero-slot-count" data-hero-slot-game="bgmi">50</span>
+              </div>
+              <em>VS</em>
+              <div>
+                <b>FREE FIRE</b>
+                <span class="hero-slot-count" data-hero-slot-game="freefire">50</span>
+              </div>
+            </div>
+          </div>
+          <div class="stats-strip">
+            <span><strong>100</strong> Slots</span>
+            <span><strong>Trial</strong> Event</span>
+            <span><strong>2</strong> Games</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Announcements">
+        <span>Trial tournament on May 29</span>
+        <span>BGMI registration open</span>
+        <span>Free Fire registration open</span>
+        <span>50 slots available per game</span>
+      </section>
+
+      <section class="section" id="tournaments">
+        <div class="section-heading">
+          <p class="eyebrow">Upcoming Battles</p>
+          <h2>Tournaments</h2>
+        </div>
+        <p class="slots-refresh-note">Slot availability refreshes from the registration sheet every 30 seconds.</p>
+        <div class="card-grid tournament-grid">
+          <article class="tournament-card featured" data-game="bgmi">
+            <div>
+              <p>BGMI</p>
+              <h3>Trial Tournament</h3>
+            </div>
+            <dl>
+              <div><dt>Date</dt><dd>May 29</dd></div>
+              <div><dt>Type</dt><dd>Trial</dd></div>
+              <div>
+                <dt>Slots</dt>
+                <dd><span class="slot-count" data-slot-game="bgmi">50 / 50 Available</span></dd>
+              </div>
+            </dl>
+            <a class="tournament-register" href='https://docs.google.com/forms/d/e/1FAIpQLSfLxOmsy-AriLJ3LS-wKEyexE57iypbvQkwBKJfwmVOE_3lkg/viewform?usp=send_form' data-register-game="BGMI">Register BGMI</a>
+          </article>
+          <article class="tournament-card" data-game="freefire">
+            <div>
+              <p>Free Fire</p>
+              <h3>Trial Tournament</h3>
+            </div>
+            <dl>
+              <div><dt>Date</dt><dd>May 29</dd></div>
+              <div><dt>Type</dt><dd>Trial</dd></div>
+              <div>
+                <dt>Slots</dt>
+                <dd><span class="slot-count" data-slot-game="freefire">50 / 50 Available</span></dd>
+              </div>
+            </dl>
+            <a class="tournament-register" href='https://docs.google.com/forms/d/e/1FAIpQLSfLxOmsy-AriLJ3LS-wKEyexE57iypbvQkwBKJfwmVOE_3lkg/viewform?usp=send_form' data-register-game="Free Fire">Register Free Fire</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split-section" id="register">
+        <div>
+          <p class="eyebrow">Player Intake</p>
+          <h2>Registration</h2>
+          <p class="section-copy">
+            Register through the official Paradox Elite Google Form. Your entry goes straight into
+            the connected Google Sheet for review and team management.
+          </p>
+          <p class="selected-game" id="selectedGame">Select BGMI or Free Fire above, then register.</p>
+          <div class="mini-leaderboard">
+            <h3>Live Leaderboard</h3>
+            <ol>
+              <li><span>Ribhu</span><strong>2,840</strong></li>
+              <li><span>Ashish</span><strong>2,690</strong></li>
+              <li><span>Aditya</span><strong>2,420</strong></li>
+            </ol>
+          </div>
+        </div>
+        <article class="registration-portal">
+          <video
+            class="portal-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=1200"
+          >
+            <source
+              src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-man-playing-on-a-computer-43527-large.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <div class="portal-overlay"></div>
+          <div class="portal-content">
+            <p class="eyebrow">Squad Entry Portal</p>
+            <h3>Lock Your Slot</h3>
+            <p>
+              Fill the official form once. Your registration will land in the admin Google Sheet
+              automatically.
+            </p>
+            <form
+              class="register-link-form"
+              action="https://docs.google.com/forms/d/e/1FAIpQLSfLxOmsy-AriLJ3LS-wKEyexE57iypbvQkwBKJfwmVOE_3lkg/viewform"
+              method="get"
+            >
+              <input type="hidden" name="usp" value="send_form" />
+              <button
+                class="button primary register-now"
+                type="submit"
+                onclick="window.location.href='https://docs.google.com/forms/d/e/1FAIpQLSfLxOmsy-AriLJ3LS-wKEyexE57iypbvQkwBKJfwmVOE_3lkg/viewform?usp=send_form'"
+              >
+                Register Now
+              </button>
+            </form>
+            <a
+              class="portal-note portal-fallback"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfLxOmsy-AriLJ3LS-wKEyexE57iypbvQkwBKJfwmVOE_3lkg/viewform?usp=send_form"
+            >
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="players">
+        <div class="section-heading">
+          <p class="eyebrow">Featured Profiles</p>
+          <h2>Players</h2>
+        </div>
+        <div class="card-grid player-grid">
+          <article class="player-card">
+            <span class="avatar">R</span>
+            <h3>Ribhu</h3>
+            <p>Duelist • 87% clutch rate</p>
+            <div><span>Wins 42</span><span>K/D 1.48</span></div>
+          </article>
+          <article class="player-card">
+            <span class="avatar">AS</span>
+            <h3>Ashish</h3>
+            <p>IGL • 19 trophies</p>
+            <div><span>Wins 38</span><span>K/D 1.31</span></div>
+          </article>
+          <article class="player-card">
+            <span class="avatar">AD</span>
+            <h3>Aditya</h3>
+            <p>Sniper • 71% headshots</p>
+            <div><span>Wins 35</span><span>K/D 1.62</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section teams-section" id="teams">
+        <div class="section-heading">
+          <p class="eyebrow">Squad Identity</p>
+          <h2>Team Profiles</h2>
+        </div>
+        <div class="team-table" role="table" aria-label="Team profiles">
+          <div class="table-row table-head" role="row">
+            <span>Team</span>
+            <span>Roster</span>
+            <span>Trophies</span>
+            <span>Form</span>
+          </div>
+          <div class="table-row" role="row">
+            <span><b>Crimson Rift</b></span>
+            <span>5 Players</span>
+            <span>12</span>
+            <span>W W L W</span>
+          </div>
+          <div class="table-row" role="row">
+            <span><b>Iron Voltage</b></span>
+            <span>6 Players</span>
+            <span>9</span>
+            <span>W L W W</span>
+          </div>
+          <div class="table-row" role="row">
+            <span><b>Night Circuit</b></span>
+            <span>5 Players</span>
+            <span>7</span>
+            <span>L W W W</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dashboard" id="dashboard">
+        <div>
+          <p class="eyebrow">Admin Dashboard</p>
+          <h2>Control Room</h2>
+          <p class="section-copy">
+            Create tournaments, approve registrations, update scores, publish announcements, and
+            keep the competitive calendar moving.
+          </p>
+        </div>
+        <div class="dashboard-grid">
+          <article><span>Pending Registrations</span><strong>18</strong></article>
+          <article><span>Active Tournaments</span><strong>2</strong></article>
+          <article><span>Scores Updated</span><strong>96%</strong></article>
+          <article><span>Announcements</span><strong>7</strong></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Paradox Elite by SID</span>
+      <span>Built for tournament hosting, player reputation, and community growth.</span>
+    </footer>
+
+    <!-- Preloader script: animate meter and hide when fully loaded -->
+    <script>
+      (function(){
+        const meter = document.getElementById('meterFill');
+        const pre = document.getElementById('preloader');
+        let pct = 6;
+        // simulate progressive loading for UX until real load completes
+        const interval = setInterval(()=>{
+         pct += Math.random()*18;
+          if(pct >= 92){ pct = 92; clearInterval(interval); }
+          meter.style.width = Math.floor(pct) + '%';
+        }, 220);
+
+        function hidePreloader(){
+          // fill to 100 then hide
+          meter.style.width = '100%';
+          document.body.classList.remove('preloader-active');
+          pre.classList.add('preloader-hidden');
+          setTimeout(()=> { pre.setAttribute('aria-hidden','true'); }, 800);
+        }
+
+        if (document.readyState === 'complete') {
+          // already loaded
+          hidePreloader();
+        } else {
+          window.addEventListener('load', ()=>{
+            // small delay to let final assets settle
+            setTimeout(hidePreloader, 420);
+            }, { once:true });
+        }
+      })();
+    </script>
+
+    <script src="script.js?v=4"></script>
+
+    <!-- responsive nav toggle behaviour -->
+    <script>
+      (function(){
+        const header = document.querySelector('.site-header');
+        const toggle = document.querySelector('.nav-toggle');
+        if(!toggle || !header) return;
+        toggle.addEventListener('click', ()=>{
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          header.classList.toggle('nav-open');
+        });
+        // close nav when resizing to desktop
+        window.addEventListener('resize', ()=> {
+          if(window.innerWidth > 880 && header.classList.contains('nav-open')){
+            header.classList.remove('nav-open');
+            toggle.setAttribute('aria-expanded','false');
+          }
+        });
+        // close nav when clicking outside
+        document.addEventListener('click', (e)=>{
+          if(!header.classList.contains('nav-open')) return;
+          if(!header.contains(e.target)){
+            header.classList.remove('nav-open');
+            toggle.setAttribute('aria-expanded','false');
+          }
+        });
+      })();
+    </script>
+
+  <nav class="bottom-tab" role="navigation" aria-label="Quick actions">
+    <a class="tab-btn" href="#tournaments" aria-label="Tournaments">Tournaments</a>
+    <a class="tab-btn" href="#register" aria-label="Register">Register</a>
+    <a class="tab-btn" href="#players" aria-label="Players">Players</a>
+    <a class="tab-btn" href="#teams" aria-label="Teams">Teams</a>
+    <a class="tab-btn" href="#dashboard" aria-label="Dashboard">Dashboard</a>
+  </nav>
+
+  <!-- lightweight script: smooth scroll for anchor links and active state -->
+  <script>
+    (function () {
+      const tabBtns = Array.from(document.querySelectorAll('.bottom-tab .tab-btn'));
+      // smooth scroll for internal anchors
+      tabBtns.forEach(btn => {
+        const href = btn.getAttribute('href') || '';
+        if (href.startsWith('#')) {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      });
+
+      // set active state based on current hash or pathname
+      function updateActive() {
+        const hash = location.hash || '';
+        tabBtns.forEach(b => {
+          const href = b.getAttribute('href') || '';
+          b.classList.toggle('active', (hash && href === hash) || (hash === '' && href === window.location.pathname));
+        });
+      }
+      window.addEventListener('hashchange', updateActive);
+      window.addEventListener('load', updateActive);
+    })();
+  </script>
+  </body>
+</html>
